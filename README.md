@@ -42,10 +42,11 @@ npx changereel --base main --build "npm ci && npm run build" --serve "npm run pr
 npx axe-routes --url http://localhost:3000 --json report.json
 ```
 
-**[dictate](https://github.com/derblub/dictate)**: live, local dictation for Wayland. Hold a key, speak, and the text lands in the focused field, with an overlay that shows your words while you talk. whisper.cpp runs on your own GPU, so no audio leaves the machine. Targets niri and NVIDIA for now, packaged in the AUR.
+**[dictate](https://github.com/derblub/dictate)**: live, local dictation for Wayland. Hold a key, speak, and the text lands in the focused field, with an overlay that shows your words while you talk. Speech recognition runs on your own machine, so no audio leaves it: whisper.cpp on an NVIDIA GPU, or Parakeet on the CPU with the `dictate-cpu` package. Targets niri for now, packaged in the AUR.
 
 ```console
-paru -S dictate
+paru -S dictate       # NVIDIA GPU
+paru -S dictate-cpu   # without NVIDIA
 ```
 
 **[awesome-claude-usage](https://github.com/derblub/awesome-claude-usage)**: shows in the AwesomeWM bar how much of the Claude Code limits for five hours and seven days is used, with a desktop notification as it gets close to one.
